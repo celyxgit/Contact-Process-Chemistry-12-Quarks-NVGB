@@ -493,7 +493,7 @@ td {
     </p>
 
     <div class="factor">
-        <h3>🌡 Temperature</h3>
+        <h3> Temperature</h3>
         <p>The forward reaction is exothermic.</p>
         <button onclick="explain('temperature')">What happens?</button>
         <div id="temperature" class="factor-result"></div>
@@ -514,7 +514,7 @@ td {
     </div>
 
     <div class="factor">
-        <h3>⚡ Catalyst</h3>
+        <h3> Catalyst</h3>
         <p>V₂O₅ is used as a catalyst.</p>
         <button onclick="explain('catalyst')">What happens?</button>
         <div id="catalyst" class="factor-result"></div>
