@@ -894,8 +894,7 @@ Royal Society of Chemistry — The Contact Process
 <footer>
 
 <p>
-Contact Process — Interactive Chemistry Website
-©2026 Noel Vince G. Baladhay
+Contact Process — Interactive Chemistry Website ©2026 Noel Vince G. Baladhay
 </p>
 
 <p>
