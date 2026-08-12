@@ -895,15 +895,13 @@ Royal Society of Chemistry — The Contact Process
 
 <p>
 Contact Process — Interactive Chemistry Website
+©2026 Noel Vince G. Baladhay
 </p>
 
 <p>
 Chemical Equilibrium • Le Chatelier's Principle • Industrial Chemistry
 </p>
 
-<p>
-©2026 Noel Vince G. Baladhay
-</p>
 
 </footer>
 
