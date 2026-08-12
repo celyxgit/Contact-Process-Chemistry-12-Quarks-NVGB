@@ -2,7 +2,7 @@ from flask import Flask, render_template_string
 
 app = Flask(__name__)
 
-html = """
+html = """)"
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,6 +12,22 @@ html = """
 <title>Contact Process | Interactive Chemistry</title>
 
 <style>
+
+.quiz-question button.correct {
+    background: #4caf50;
+    color: green;
+}
+
+.quiz-question button.wrong {
+    background: #f44336;
+    color: red;
+}
+
+.quiz-question button.disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
 * {
     @media (max-width: 700px) {
 }
@@ -745,15 +761,15 @@ Improves SO₃ formation without excessive cost.
 
 <h3>1. What is the main product of the Contact Process?</h3>
 
-<button onclick="answer(1,false)">
+<button onclick="answer(this, 1, false)">
 Sulfur dioxide
 </button>
 
-<button onclick="answer(1,true)">
+<button onclick="answer(this, 1, true)">
 Sulfuric acid
 </button>
 
-<button onclick="answer(1,false)">
+<button onclick="answer(this, 1, false")>
 Oxygen
 </button>
 
@@ -764,15 +780,15 @@ Oxygen
 
 <h3>2. Which catalyst is commonly used?</h3>
 
-<button onclick="answer(2,false)">
+<button onclick="answer(this, 2, false)">
 Iron
 </button>
 
-<button onclick="answer(2,true)">
+<button onclick="answer(this, 2, true)">
 Vanadium(V) oxide
 </button>
 
-<button onclick="answer(2,false)">
+<button onclick="answer(this, 2, false)">
 Copper
 </button>
 
@@ -783,15 +799,15 @@ Copper
 
 <h3>3. What happens when pressure increases?</h3>
 
-<button onclick="answer(3,true)">
+<button onclick="answer(this, 3, true)">
 Equilibrium shifts toward SO₃
 </button>
 
-<button onclick="answer(3,false)">
+<button onclick="answer(this, 3, false)">
 Equilibrium shifts toward SO₂
 </button>
 
-<button onclick="answer(3,false)">
+<button onclick="answer(this, 3, false)">
 Nothing happens
 </button>
 
@@ -802,15 +818,15 @@ Nothing happens
 
 <h3>4. What is the purpose of the V₂O₅ catalyst?</h3>
 
-<button onclick="answer(4,false)">
+<button onclick="answer(this, 4, false)">
 Increase the amount of SO₃ at equilibrium
 </button>
 
-<button onclick="answer(4,true)">
+<button onclick="answer(this, 4, true)">
 Increase the rate of reaching equilibrium
 </button>
 
-<button onclick="answer(4,false)">
+<button onclick="answer(this, 4, false)">
 Change the equilibrium constant
 </button>
 
@@ -819,15 +835,15 @@ Change the equilibrium constant
 
 <h3>5. Why isn't a low temperature used in the contact process?</h3>
 
-<button onclick="answer(4,false)">
+<button onclick="answer(this, 5, false")>
 It prevents sulfur from reacting with oxygen
 </button>
 
-<button onclick="answer(4,true)">
+<button onclick="answer(this, 5, true)">
 The reaction would be too slow
 </button>
 
-<button onclick="answer(4,false)">
+<button onclick="answer(this, 5, false)">
 It would destroy the catalyst
 </button>
 
@@ -990,28 +1006,63 @@ function explain(type) {
 let score = 0;
 let answered = {};
 
-function answer(question, correct) {
+function checkAnswer(button, question, correct) {
 
-    if (answered[question])
+    if (answered[question]) {
         return;
+    }
 
     answered[question] = true;
 
+    // Correct answer
     if (correct) {
+
+        button.classList.add("correct");
+
         score++;
+
+        document.getElementById("quizResult").innerHTML =
+            "Correct! Your score is " + score + "/5";
+
     }
 
-    document.getElementById("quizResult").innerHTML =
-        "Score: " + score + " / 5";
-    
+    // Wrong answer
+    else {
+
+        button.classList.add("wrong");
+
+        document.getElementById("quizResult").innerHTML =
+            "Wrong! Look for the answer marked in green.";
+
+        // Find all buttons in this question
+        const buttons =
+            button.parentElement.querySelectorAll("button");
+
+        // Find and highlight the correct answer
+        buttons.forEach(function(btn) {
+
+            if (btn.getAttribute("onclick").includes("true")) {
+
+                btn.classList.add("correct");
+
+            }
+
+        });
+
     }
-    
-    else { 
-    
-      button.classList.add("wrong")
-      
-      document.getElementById("quizResult")InnerHTML
-      ="Wrong, you got the wrong answer" 
+
+    const buttons =
+        button.parentElement.querySelectorAll("button");
+
+    buttons.forEach(function(btn) {
+
+        btn.classList.add("disabled");
+
+        btn.disabled = true;
+
+    });
+
+}
 
     if (Object.keys(answered).length === 5) {
 
