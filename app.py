@@ -13,21 +13,6 @@ html = """)"
 
 <style>
 
-.quiz-question button.correct {
-    background: #4caf50;
-    color: green;
-}
-
-.quiz-question button.wrong {
-    background: #f44336;
-    color: red;
-}
-
-.quiz-question button.disabled {
-    cursor: not-allowed;
-    opacity: 0.7;
-}
-
 * {
     @media (max-width: 700px) {
 }
@@ -305,6 +290,20 @@ h3 {
     text-align: center;
     font-size: 22px;
     font-weight: bold;
+
+.quiz-question button.correct {
+    background: #4caf50;
+    color: green;
+}
+
+.quiz-question button.wrong {
+    background: #f44336;
+    color: red;
+}
+
+.quiz-question button.disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
 }
 
 /* REFERENCES */
@@ -894,7 +893,7 @@ Royal Society of Chemistry — The Contact Process
 <footer>
 
 <p>
-Contact Process — Interactive Chemistry Website ©2026 Noel Vince G. Baladhay
+Contact Process — Interactive Chemistry Website 
 </p>
 
 <p>
