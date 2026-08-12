@@ -800,18 +800,35 @@ Nothing happens
 
 <div class="quiz-question">
 
-<h4>4. In Progress</h3>
+<h3>4. What is the purpose of the V₂O₅ catalyst?</h3>
+
+<button onclick="answer(4,false)">
+Increase the amount of SO₃ at equilibrium
+</button>
 
 <button onclick="answer(4,true)">
-Ay du inde barkada bala
+Increase the rate of reaching equilibrium
 </button>
 
 <button onclick="answer(4,false)">
-tarunon nyo ha
+Change the equilibrium constant
+</button>
+
+
+<div class="quiz-question">
+
+<h3>5. Why isn't a low temperature used in the contact process?</h3>
+
+<button onclick="answer(4,false)">
+It prevents sulfur from reacting with oxygen
+</button>
+
+<button onclick="answer(4,true)">
+The reaction would be too slow
 </button>
 
 <button onclick="answer(4,false)">
-ay karon masala 
+It would destroy the catalyst
 </button>
 
 </div>
@@ -985,53 +1002,43 @@ function answer(question, correct) {
     }
 
     document.getElementById("quizResult").innerHTML =
-        "Score: " + score + " / 10";
+        "Score: " + score + " / 5";
+    
+    }
+    
+    else { 
+    
+      button.classList.add("wrong")
+      
+      document.getElementById("quizResult")InnerHTML
+      ="Wrong, you got the wrong answer" 
 
-    if (Object.keys(answered).length === 10) {
+    if (Object.keys(answered).length === 5) {
 
-        if (score === 10) {
+        if (score === 5) {
 
             document.getElementById("quizResult").innerHTML =
-                "Perfect! You got 10/10!";
+                "Perfect! You got 5/5!";
+        
+        if (score === 4) {
+            document.getElementById("quizResult").innerHTML = 
+                "Nice! You got 4/5";
 
-        } else if (score === 5) {
+        } else if (score === 3) {
 
             document.getElementById("quizResult").innerHTML =
-                "Great job! You got 5/10.";
+                "Great job! You got 3/5.";
 
         } else {
 
             document.getElementById("quizResult").innerHTML =
-                "Keep studying! You got " + score + "/3.";
+                "Keep studying! You got " + score + "5.";
 
         }
     }
 }
 
 </script>
-
-
-/* EQUILIBRIUM SIMULATOR */
-
-let percentage = 50;
-
-function shift(direction) {
-    // ... your existing code ...
-}
-
-
-/* LE CHATELIER */
-
-function explain(type) {
-    // ... your existing code ...
-}
-
-
-/* QUIZ */
-
-function answer(question, correct) {
-    // ... your existing code ...
-}
 
 </script>
 </body>
