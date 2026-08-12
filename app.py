@@ -2,20 +2,16 @@ from flask import Flask, render_template_string
 
 app = Flask(__name__)
 
-html = """)"
+html = """
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Contact Process | Interactive Chemistry</title>
 
 <style>
-
 * {
-    @media (max-width: 700px) {
-}
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -31,8 +27,6 @@ body {
     color: #263238;
     line-height: 1.6;
 }
-
-/* NAVIGATION */
 
 nav {
     position: sticky;
@@ -54,8 +48,6 @@ nav a:hover {
     color: #80cbc4;
 }
 
-/* HERO */
-
 .hero {
     min-height: 80vh;
     display: flex;
@@ -64,7 +56,7 @@ nav a:hover {
     text-align: center;
     color: white;
     background: linear-gradient(135deg, #263238, #546e7a);
-    padding: 40px;
+    padding: 40px 20px;
 }
 
 .hero h1 {
@@ -93,8 +85,6 @@ nav a:hover {
     transform: scale(1.05);
 }
 
-/* SECTIONS */
-
 .container {
     max-width: 1100px;
     margin: auto;
@@ -119,8 +109,6 @@ h3 {
     margin: 15px 0 8px;
 }
 
-/* PROCESS */
-
 .process {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -133,6 +121,7 @@ h3 {
     background: #f4f6f7;
     cursor: pointer;
     transition: 0.3s;
+    border: 2px solid transparent;
 }
 
 .process-card:hover {
@@ -141,7 +130,7 @@ h3 {
 
 .process-card.active {
     background: #d9f2ef;
-    border: 2px solid #00897b;
+    border-color: #00897b;
 }
 
 .details {
@@ -156,8 +145,6 @@ h3 {
     display: block;
 }
 
-/* REACTION */
-
 .reaction {
     text-align: center;
     padding: 25px;
@@ -166,15 +153,8 @@ h3 {
     border-radius: 15px;
     font-size: 25px;
     font-weight: bold;
+    overflow-x: auto;
 }
-
-.arrow {
-    display: inline-block;
-    padding: 0 15px;
-    color: #00897b;
-}
-
-/* EQUILIBRIUM SIMULATOR */
 
 .simulator {
     text-align: center;
@@ -214,7 +194,8 @@ h3 {
     margin-top: 20px;
 }
 
-.controls button {
+.controls button,
+.factor button {
     padding: 12px 18px;
     border: none;
     border-radius: 8px;
@@ -223,7 +204,8 @@ h3 {
     cursor: pointer;
 }
 
-.controls button:hover {
+.controls button:hover,
+.factor button:hover {
     background: #00897b;
 }
 
@@ -235,8 +217,6 @@ h3 {
     font-weight: bold;
 }
 
-/* LE CHATELIER */
-
 .factor {
     margin: 15px 0;
     padding: 20px;
@@ -244,29 +224,13 @@ h3 {
     background: #f5f5f5;
 }
 
-.factor button {
-    margin-top: 10px;
-    padding: 10px 15px;
-    border: none;
-    border-radius: 7px;
-    cursor: pointer;
-    background: #607d8b;
-    color: white;
-}
-
-.factor button:hover {
-    background: #00897b;
-}
-
 .factor-result {
     margin-top: 10px;
     font-weight: bold;
 }
 
-/* QUIZ */
-
 .quiz-question {
-    margin-bottom: 25px;
+    margin-bottom: 30px;
 }
 
 .quiz-question button {
@@ -279,40 +243,57 @@ h3 {
     border-radius: 8px;
     background: #eceff1;
     cursor: pointer;
+    font-size: 16px;
 }
 
-.quiz-question button:hover {
+.quiz-question button:hover:not(:disabled) {
     background: #b2dfdb;
 }
 
-.quiz-result {
-    margin-top: 25px;
-    text-align: center;
-    font-size: 22px;
-    font-weight: bold;
-
 .quiz-question button.correct {
     background: #4caf50;
-    color: green;
+    color: white;
 }
 
 .quiz-question button.wrong {
     background: #f44336;
-    color: red;
+    color: white;
 }
 
-.quiz-question button.disabled {
+.quiz-question button:disabled {
     cursor: not-allowed;
-    opacity: 0.7;
+    opacity: 0.9;
 }
 
-/* REFERENCES */
+.quiz-result {
+    margin-top: 25px;
+    padding: 20px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    background: #e0f2f1;
+    border-radius: 10px;
+}
+
+.retake-button {
+    display: none;
+    margin: 20px auto 0;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #00897b;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
 
 .references a {
     color: #00796b;
 }
 
-/* FOOTER */
+.references li {
+    margin: 10px 0;
+}
 
 footer {
     text-align: center;
@@ -321,12 +302,46 @@ footer {
     color: white;
 }
 
-/* MOBILE */
+.table-wrapper {
+    overflow-x: auto;
+}
 
-@media(max-width: 700px) {
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th {
+    padding: 12px;
+    background: #455a64;
+    color: white;
+}
+
+td {
+    padding: 12px;
+    border: 1px solid #ddd;
+}
+
+@media (max-width: 700px) {
+    .hero {
+        min-height: 70vh;
+    }
 
     .hero h1 {
         font-size: 40px;
+    }
+
+    .hero p {
+        font-size: 17px;
+    }
+
+    .container {
+        padding: 25px 12px;
+    }
+
+    section {
+        padding: 25px 18px;
     }
 
     .process {
@@ -334,17 +349,31 @@ footer {
     }
 
     nav a {
-        display: block;
-        margin: 7px;
+        display: inline-block;
+        margin: 5px 7px;
+        font-size: 14px;
+    }
+
+    .reaction {
+        font-size: 18px;
+    }
+
+    .controls {
+        flex-direction: column;
+    }
+
+    .controls button {
+        width: 100%;
+    }
+
+    .factor button {
+        width: 100%;
     }
 }
 </style>
 </head>
 
-
 <body>
-
-<!-- NAVIGATION -->
 
 <nav>
     <a href="#about">About</a>
@@ -354,662 +383,318 @@ footer {
     <a href="#quiz">Quiz</a>
 </nav>
 
-
-<!-- HERO -->
-
 <header class="hero">
-
-<div>
-
-<h1>The Contact Process</h1>
-
-<p>
-An Interactive Exploration of Industrial Chemical Equilibrium
-</p>
-
-<a href="#process" class="button">
-Explore the Process
-</a>
-
-</div>
-
+    <div>
+        <h1>The Contact Process</h1>
+        <p>An Interactive Exploration of Industrial Chemical Equilibrium</p>
+        <a href="#process" class="button">Explore the Process</a>
+    </div>
 </header>
-
 
 <div class="container">
 
-
-<!-- ABOUT -->
-
 <section id="about">
-
-<h2>What is the Contact Process?</h2>
-
-<p>
-The Contact Process is the industrial method used to manufacture
-<strong>sulfuric acid (H₂SO₄)</strong>.
-</p>
-
-<p style="margin-top:15px;">
-Sulfuric acid is widely used in fertilizer production, batteries,
-detergents, dyes, petroleum refining, and many other industries.
-</p>
-
-<div class="reaction">
-
-Sulfur → SO₂ → SO₃ → H₂SO₄
-
-</div>
-
+    <h2>What is the Contact Process?</h2>
+    <p>
+        The Contact Process is the industrial method used to manufacture
+        <strong>sulfuric acid (H₂SO₄)</strong>.
+    </p>
+    <p style="margin-top:15px;">
+        Sulfuric acid is widely used in fertilizer production, batteries,
+        detergents, dyes, petroleum refining, and many other industries.
+    </p>
+    <div class="reaction">Sulfur → SO₂ → SO₃ → H₂SO₄</div>
 </section>
-
-
-<!-- PROCESS -->
 
 <section id="process">
+    <h2>Interactive Process</h2>
+    <p>Click a stage to open it. Click the same stage again to close it.</p>
 
-<h2>Interactive Process</h2>
+    <div class="process">
+        <div class="process-card" onclick="showStep(1, this)">
+            <h3>🔥 Stage 1</h3>
+            <h3>Producing SO₂</h3>
+            <p>Burning sulfur</p>
+        </div>
 
-<p>
-Click each stage to learn what happens.
-</p>
+        <div class="process-card" onclick="showStep(2, this)">
+            <h3>⚗️ Stage 2</h3>
+            <h3>Producing SO₃</h3>
+            <p>Equilibrium reaction</p>
+        </div>
 
-<div class="process">
+        <div class="process-card" onclick="showStep(3, this)">
+            <h3>💧 Stage 3</h3>
+            <h3>Producing H₂SO₄</h3>
+            <p>Absorption and dilution</p>
+        </div>
+    </div>
 
+    <div id="step1" class="details">
+        <h3>Stage 1 — Formation of Sulfur Dioxide</h3>
+        <p>Sulfur is burned in oxygen to produce sulfur dioxide.</p>
+        <div class="reaction">S + O₂ → SO₂</div>
+    </div>
 
-<div class="process-card" onclick="showStep(1,this)">
+    <div id="step2" class="details">
+        <h3>Stage 2 — Formation of Sulfur Trioxide</h3>
+        <p>Sulfur dioxide reacts with oxygen in a reversible equilibrium reaction.</p>
+        <div class="reaction">2SO₂ + O₂ ⇌ 2SO₃</div>
+        <p>
+            Vanadium(V) oxide (V₂O₅) is used as a catalyst.
+            The industrial temperature is approximately 450°C.
+        </p>
+    </div>
 
-<h3> Stage 1</h3>
-
-<h3>Producing SO₂</h3>
-
-<p>Burning sulfur</p>
-
-</div>
-
-
-<div class="process-card" onclick="showStep(2,this)">
-
-<h3>️ Stage 2</h3>
-
-<h3> Producing SO₃</h3>
-
-<p>Equilibrium reaction</p>
-
-</div>
-
-
-<div class="process-card" onclick="showStep(3,this)">
-
-<h3> Stage 3</h3>
-
-<h3>Producing H₂SO₄</h3>
-
-<p>Absorption and dilution</p>
-
-</div>
-
-</div>
-
-
-<div id="step1" class="details">
-
-<h3>Stage 1 — Formation of Sulfur Dioxide</h3>
-
-<p>
-Sulfur is burned in oxygen to produce sulfur dioxide.
-</p>
-
-<div class="reaction">
-
-S + O₂ → SO₂
-
-</div>
-
-</div>
-
-
-<div id="step2" class="details">
-
-<h3>Stage 2 — Formation of Sulfur Trioxide</h3>
-
-<p>
-Sulfur dioxide reacts with oxygen in a reversible equilibrium reaction.
-</p>
-
-<div class="reaction">
-
-2SO₂ + O₂ ⇌ 2SO₃
-
-</div>
-
-<p>
-Vanadium(V) oxide (V₂O₅) is used as a catalyst.
-The industrial temperature is approximately 450°C.
-</p>
-
-</div>
-
-
-<div id="step3" class="details">
-
-<h3>Stage 3 — Formation of Sulfuric Acid</h3>
-
-<p>
-SO₃ is absorbed into concentrated sulfuric acid to form oleum.
-</p>
-
-<div class="reaction">
-
-SO₃ + H₂SO₄ → H₂S₂O₇
-
-</div>
-
-<p>
-The oleum is then diluted with water.
-</p>
-
-<div class="reaction">
-
-H₂S₂O₇ + H₂O → 2H₂SO₄
-
-</div>
-
-</div>
-
+    <div id="step3" class="details">
+        <h3>Stage 3 — Formation of Sulfuric Acid</h3>
+        <p>SO₃ is absorbed into concentrated sulfuric acid to form oleum.</p>
+        <div class="reaction">SO₃ + H₂SO₄ → H₂S₂O₇</div>
+        <p>The oleum is then diluted with water.</p>
+        <div class="reaction">H₂S₂O₇ + H₂O → 2H₂SO₄</div>
+    </div>
 </section>
-
-
-<!-- EQUILIBRIUM -->
 
 <section id="equilibrium">
+    <h2>⚖️ Equilibrium Simulator</h2>
+    <p>The key equilibrium reaction is:</p>
+    <div class="reaction">2SO₂(g) + O₂(g) ⇌ 2SO₃(g)</div>
+    <p>Use the controls below to see how changing conditions affects equilibrium.</p>
 
-<h2> Equilibrium Simulator</h2>
+    <div class="simulator">
+        <div class="bar-container">
+            <p><strong>Reactants → Products</strong></p>
+            <div class="bar">
+                <div id="so2bar"></div>
+                <div id="so3bar"></div>
+            </div>
+            <p>SO₃ production: <span id="percentage">50%</span></p>
+        </div>
 
-<p>
-The key equilibrium reaction is:
-</p>
+        <div class="controls">
+            <button onclick="shift('right')">Add O₂</button>
+            <button onclick="shift('left')">Remove O₂</button>
+            <button onclick="shift('right')">Remove SO₃</button>
+            <button onclick="shift('left')">Add SO₃</button>
+        </div>
 
-<div class="reaction">
-
-2SO₂(g) + O₂(g) ⇌ 2SO₃(g)
-
-</div>
-
-<p>
-Use the controls below to see how changing conditions affects
-the equilibrium.
-</p>
-
-
-<div class="simulator">
-
-<div class="bar-container">
-
-<p><strong>SO₂ + O₂</strong></p>
-
-<div class="bar">
-
-<div id="so2bar"></div>
-
-<div id="so3bar"></div>
-
-</div>
-
-<p>
-SO₃ production:
-<span id="percentage">50%</span>
-</p>
-
-</div>
-
-
-<div class="controls">
-
-<button onclick="shift('right')">
-Add O₂
-</button>
-
-<button onclick="shift('left')">
-Remove O₂
-</button>
-
-<button onclick="shift('right')">
-Remove SO₃
-</button>
-
-<button onclick="shift('left')">
-Add SO₃
-</button>
-
-</div>
-
-
-<div id="simresult" class="result">
-
-The system is currently at equilibrium.
-
-</div>
-
-</div>
-
+        <div id="simresult" class="result">
+            The system is currently at equilibrium.
+        </div>
+    </div>
 </section>
-
-
-<!-- LE CHATELIER -->
 
 <section id="lechatelier">
+    <h2>🔄 Le Chatelier's Principle</h2>
+    <p>
+        Le Chatelier's Principle states that when a system at equilibrium
+        experiences a change, the system shifts in a direction that
+        counteracts that change.
+    </p>
 
-<h2> Le Chatelier's Principle</h2>
+    <div class="factor">
+        <h3>🌡️ Temperature</h3>
+        <p>The forward reaction is exothermic.</p>
+        <button onclick="explain('temperature')">What happens?</button>
+        <div id="temperature" class="factor-result"></div>
+    </div>
 
-<p>
-Le Chatelier's Principle states that when a system at equilibrium
-experiences a change, the system shifts in a direction that
-counteracts that change.
-</p>
+    <div class="factor">
+        <h3>📈 Pressure</h3>
+        <p>There are 3 moles of gas on the reactant side and 2 moles on the product side.</p>
+        <button onclick="explain('pressure')">What happens?</button>
+        <div id="pressure" class="factor-result"></div>
+    </div>
 
+    <div class="factor">
+        <h3>🧪 Concentration</h3>
+        <p>Changing the concentration of a reactant or product affects the equilibrium position.</p>
+        <button onclick="explain('concentration')">What happens?</button>
+        <div id="concentration" class="factor-result"></div>
+    </div>
 
-<div class="factor">
-
-<h3> Temperature</h3>
-
-<p>
-The forward reaction is exothermic.
-</p>
-
-<button onclick="explain('temperature')">
-What happens?
-</button>
-
-<div id="temperature" class="factor-result"></div>
-
-</div>
-
-
-<div class="factor">
-
-<h3> Pressure</h3>
-
-<p>
-There are 3 moles of gas on the reactant side and 2 moles
-on the product side.
-</p>
-
-<button onclick="explain('pressure')">
-What happens?
-</button>
-
-<div id="pressure" class="factor-result"></div>
-
-</div>
-
-
-<div class="factor">
-
-<h3> Concentration</h3>
-
-<p>
-Changing the concentration of a reactant or product affects
-the equilibrium position.
-</p>
-
-<button onclick="explain('concentration')">
-What happens?
-</button>
-
-<div id="concentration" class="factor-result"></div>
-
-</div>
-
-
-<div class="factor">
-
-<h3> Catalyst</h3>
-
-<p>
-V₂O₅ is used as a catalyst.
-</p>
-
-<button onclick="explain('catalyst')">
-What happens?
-</button>
-
-<div id="catalyst" class="factor-result"></div>
-
-</div>
-
+    <div class="factor">
+        <h3>⚡ Catalyst</h3>
+        <p>V₂O₅ is used as a catalyst.</p>
+        <button onclick="explain('catalyst')">What happens?</button>
+        <div id="catalyst" class="factor-result"></div>
+    </div>
 </section>
-
-
-<!-- INDUSTRIAL CONDITIONS -->
 
 <section>
-
-<h2> Industrial Conditions</h2>
-
-<table style="width:100%; border-collapse:collapse;">
-
-<tr>
-<th style="padding:12px; background:#455a64; color:white;">
-Factor
-</th>
-
-<th style="padding:12px; background:#455a64; color:white;">
-Industrial Choice
-</th>
-
-<th style="padding:12px; background:#455a64; color:white;">
-Reason
-</th>
-</tr>
-
-<tr>
-<td style="padding:12px;">
-Temperature
-</td>
-
-<td style="padding:12px;">
-≈ 450°C
-</td>
-
-<td style="padding:12px;">
-Balances reaction rate and product yield.
-</td>
-</tr>
-
-<tr>
-<td style="padding:12px;">
-Catalyst
-</td>
-
-<td style="padding:12px;">
-V₂O₅
-</td>
-
-<td style="padding:12px;">
-Increases reaction rate.
-</td>
-</tr>
-
-<tr>
-<td style="padding:12px;">
-Pressure
-</td>
-
-<td style="padding:12px;">
-Moderate pressure
-</td>
-
-<td style="padding:12px;">
-Improves SO₃ formation without excessive cost.
-</td>
-</tr>
-
-</table>
-
+    <h2>🏭 Industrial Conditions</h2>
+    <div class="table-wrapper">
+        <table>
+            <tr>
+                <th>Factor</th>
+                <th>Industrial Choice</th>
+                <th>Reason</th>
+            </tr>
+            <tr>
+                <td>Temperature</td>
+                <td>≈ 450°C</td>
+                <td>Balances reaction rate and product yield.</td>
+            </tr>
+            <tr>
+                <td>Catalyst</td>
+                <td>V₂O₅</td>
+                <td>Increases reaction rate.</td>
+            </tr>
+            <tr>
+                <td>Pressure</td>
+                <td>Moderate pressure</td>
+                <td>Improves SO₃ formation without excessive cost.</td>
+            </tr>
+        </table>
+    </div>
 </section>
-
-
-<!-- QUIZ -->
 
 <section id="quiz">
+    <h2>🧠 Test Your Knowledge</h2>
 
-<h2> Test Your Knowledge</h2>
+    <div class="quiz-question">
+        <h3>1. What is the main product of the Contact Process?</h3>
+        <button onclick="checkAnswer(this, 1, false)">Sulfur dioxide</button>
+        <button onclick="checkAnswer(this, 1, true)">Sulfuric acid</button>
+        <button onclick="checkAnswer(this, 1, false)">Oxygen</button>
+    </div>
 
-<div class="quiz-question">
+    <div class="quiz-question">
+        <h3>2. Which catalyst is commonly used?</h3>
+        <button onclick="checkAnswer(this, 2, false)">Iron</button>
+        <button onclick="checkAnswer(this, 2, true)">Vanadium(V) oxide</button>
+        <button onclick="checkAnswer(this, 2, false)">Copper</button>
+    </div>
 
-<h3>1. What is the main product of the Contact Process?</h3>
+    <div class="quiz-question">
+        <h3>3. What happens when pressure increases?</h3>
+        <button onclick="checkAnswer(this, 3, true)">Equilibrium shifts toward SO₃</button>
+        <button onclick="checkAnswer(this, 3, false)">Equilibrium shifts toward SO₂</button>
+        <button onclick="checkAnswer(this, 3, false)">Nothing happens</button>
+    </div>
 
-<button onclick="answer(this, 1, false)">
-Sulfur dioxide
-</button>
+    <div class="quiz-question">
+        <h3>4. What is the purpose of the V₂O₅ catalyst?</h3>
+        <button onclick="checkAnswer(this, 4, false)">Increase the amount of SO₃ at equilibrium</button>
+        <button onclick="checkAnswer(this, 4, true)">Increase the rate of reaching equilibrium</button>
+        <button onclick="checkAnswer(this, 4, false)">Change the equilibrium constant</button>
+    </div>
 
-<button onclick="answer(this, 1, true)">
-Sulfuric acid
-</button>
+    <div class="quiz-question">
+        <h3>5. Why isn't a low temperature used in the Contact Process?</h3>
+        <button onclick="checkAnswer(this, 5, false)">It prevents sulfur from reacting with oxygen</button>
+        <button onclick="checkAnswer(this, 5, true)">The reaction would be too slow</button>
+        <button onclick="checkAnswer(this, 5, false)">It would destroy the catalyst</button>
+    </div>
 
-<button onclick="answer(this, 1, false")>
-Oxygen
-</button>
-
-</div>
-
-
-<div class="quiz-question">
-
-<h3>2. Which catalyst is commonly used?</h3>
-
-<button onclick="answer(this, 2, false)">
-Iron
-</button>
-
-<button onclick="answer(this, 2, true)">
-Vanadium(V) oxide
-</button>
-
-<button onclick="answer(this, 2, false)">
-Copper
-</button>
-
-</div>
-
-
-<div class="quiz-question">
-
-<h3>3. What happens when pressure increases?</h3>
-
-<button onclick="answer(this, 3, true)">
-Equilibrium shifts toward SO₃
-</button>
-
-<button onclick="answer(this, 3, false)">
-Equilibrium shifts toward SO₂
-</button>
-
-<button onclick="answer(this, 3, false)">
-Nothing happens
-</button>
-
-</div>
-
-
-<div class="quiz-question">
-
-<h3>4. What is the purpose of the V₂O₅ catalyst?</h3>
-
-<button onclick="answer(this, 4, false)">
-Increase the amount of SO₃ at equilibrium
-</button>
-
-<button onclick="answer(this, 4, true)">
-Increase the rate of reaching equilibrium
-</button>
-
-<button onclick="answer(this, 4, false)">
-Change the equilibrium constant
-</button>
-
-
-<div class="quiz-question">
-
-<h3>5. Why isn't a low temperature used in the contact process?</h3>
-
-<button onclick="answer(this, 5, false")>
-It prevents sulfur from reacting with oxygen
-</button>
-
-<button onclick="answer(this, 5, true)">
-The reaction would be too slow
-</button>
-
-<button onclick="answer(this, 5, false)">
-It would destroy the catalyst
-</button>
-
-</div>
-<div id="quizResult" class="quiz-result">
-Answer the questions!
-</div>
-
+    <div id="quizResult" class="quiz-result">Answer the questions!</div>
+    <button id="retakeButton" class="retake-button" onclick="resetQuiz()">🔄 Retake Quiz</button>
 </section>
-
-
-<!-- REFERENCES -->
 
 <section class="references">
-
-<h2> References</h2>
-
-<ul>
-
-<li>
-<a href="https://www.britannica.com/science/contact-process"
-target="_blank">
-Encyclopaedia Britannica — Contact Process
-</a>
-</li>
-
-<li>
-<a href="https://www.chemguide.co.uk/physical/equilibria/contact.html"
-target="_blank">
-Chemguide — The Contact Process
-</a>
-</li>
-
-<li>
-<a href="https://edu.rsc.org/resources/the-contact-process/4014.article"
-target="_blank">
-Royal Society of Chemistry — The Contact Process
-</a>
-</li>
-
-</ul>
-
+    <h2>📚 References</h2>
+    <ul>
+        <li>
+            <a href="https://www.britannica.com/science/contact-process" target="_blank">
+                Encyclopaedia Britannica — Contact Process
+            </a>
+        </li>
+        <li>
+            <a href="https://www.chemguide.co.uk/physical/equilibria/contact.html" target="_blank">
+                Chemguide — The Contact Process
+            </a>
+        </li>
+        <li>
+            <a href="https://edu.rsc.org/resources/the-contact-process/4014.article" target="_blank">
+                Royal Society of Chemistry — The Contact Process
+            </a>
+        </li>
+    </ul>
 </section>
 
 </div>
 
-
 <footer>
-
-<p>
-Contact Process — Interactive Chemistry Website 
-</p>
-
-<p>
-Chemical Equilibrium • Le Chatelier's Principle • Industrial Chemistry
-</p>
-
-
+    <p>Contact Process — Interactive Chemistry Website</p>
+    <p>Chemical Equilibrium • Le Chatelier's Principle • Industrial Chemistry</p>
 </footer>
 
-
 <script>
-
-/* PROCESS */
-
+/* PROCESS STAGES */
 function showStep(step, element) {
+    const details = document.getElementById("step" + step);
+    const isAlreadyOpen = details.classList.contains("show");
 
-    document.querySelectorAll(".details").forEach(
-        x => x.classList.remove("show")
-    );
+    document.querySelectorAll(".details").forEach(function(box) {
+        box.classList.remove("show");
+    });
 
-    document.querySelectorAll(".process-card").forEach(
-        x => x.classList.remove("active")
-    );
+    document.querySelectorAll(".process-card").forEach(function(card) {
+        card.classList.remove("active");
+    });
 
-    document.getElementById("step" + step)
-        .classList.add("show");
-
-    element.classList.add("active");
+    if (!isAlreadyOpen) {
+        details.classList.add("show");
+        element.classList.add("active");
+    }
 }
 
-
 /* EQUILIBRIUM SIMULATOR */
-
 let percentage = 50;
 
 function shift(direction) {
-
     if (direction === "right") {
-
         percentage += 10;
-
-        if (percentage > 90)
-            percentage = 90;
+        if (percentage > 90) percentage = 90;
 
         document.getElementById("simresult").innerHTML =
-            "⬅The equilibrium shifts RIGHT, producing more SO₃.";
-
+            "⬅️ The equilibrium shifts RIGHT, producing more SO₃.";
     } else {
-
         percentage -= 10;
-
-        if (percentage < 10)
-            percentage = 10;
+        if (percentage < 10) percentage = 10;
 
         document.getElementById("simresult").innerHTML =
-            "➡The equilibrium shifts LEFT, producing more reactants.";
+            "➡️ The equilibrium shifts LEFT, producing more reactants.";
     }
 
-    document.getElementById("so3bar").style.width =
-        percentage + "%";
-
-    document.getElementById("so2bar").style.width =
-        (100 - percentage) + "%";
-
-    document.getElementById("percentage").innerHTML =
-        percentage + "%";
+    document.getElementById("so3bar").style.width = percentage + "%";
+    document.getElementById("so2bar").style.width = (100 - percentage) + "%";
+    document.getElementById("percentage").innerHTML = percentage + "%";
 }
 
-
 /* LE CHATELIER */
-
 function explain(type) {
-
     let message = "";
 
     if (type === "temperature") {
-
         message =
-        "Because the forward reaction is exothermic, decreasing temperature favors SO₃ formation. However, industry uses about 450°C as a compromise between yield and reaction rate.";
-
+            "Because the forward reaction is exothermic, decreasing temperature favors SO₃ formation. Industry uses about 450°C as a compromise between yield and reaction rate.";
     }
 
     if (type === "pressure") {
-
         message =
-        "Increasing pressure shifts equilibrium toward SO₃ because the product side contains fewer gas molecules.";
-
+            "Increasing pressure shifts equilibrium toward SO₃ because the product side contains fewer gas molecules.";
     }
 
     if (type === "concentration") {
-
         message =
-        "Adding a reactant shifts equilibrium toward products. Removing SO₃ also causes the system to produce more SO₃.";
-
+            "Adding a reactant shifts equilibrium toward products. Removing SO₃ also causes the system to produce more SO₃.";
     }
 
     if (type === "catalyst") {
-
         message =
-        "V₂O₅ increases the rate at which equilibrium is reached. It does NOT change the equilibrium position or equilibrium yield.";
-
+            "V₂O₅ increases the rate at which equilibrium is reached. It does NOT change the equilibrium position or equilibrium yield.";
     }
 
     document.getElementById(type).innerHTML = message;
 }
 
-
 /* QUIZ */
-
 let score = 0;
 let answeredQuestions = 0;
 let answered = {};
 
 function checkAnswer(button, question, correct) {
-
-    // Stop if this question has already been answered
     if (answered[question]) {
         return;
     }
@@ -1017,73 +702,67 @@ function checkAnswer(button, question, correct) {
     answered[question] = true;
     answeredQuestions++;
 
-    // Get all buttons belonging to this question
     const questionBox = button.parentElement;
     const buttons = questionBox.querySelectorAll("button");
 
-    // Disable every button
     buttons.forEach(function(btn) {
         btn.disabled = true;
     });
 
-    // If the selected answer is correct
     if (correct) {
-
         button.classList.add("correct");
-
         score++;
-
-    }
-
-    // If the selected answer is wrong
-    else {
-
+    } else {
         button.classList.add("wrong");
 
-        // Find the correct answer
         buttons.forEach(function(btn) {
+            const onclickCode = btn.getAttribute("onclick") || "";
 
-            const code = btn.getAttribute("onclick");
-
-            if (code && code.includes(", true)")) {
+            if (onclickCode.includes(", true)")) {
                 btn.classList.add("correct");
             }
-
         });
-
     }
 
-    // Update score display
     const result = document.getElementById("quizResult");
 
     if (answeredQuestions < 5) {
-
-        result.innerHTML = 
+        result.innerHTML =
             "Score: " + score + "/5 — " +
             answeredQuestions + "/5 questions answered.";
-
     } else {
-
-        result.innerHTML = 
-            " Quiz Complete! Your final score is " +
+        result.innerHTML =
+            "🎉 Quiz Complete! Your final score is " +
             score + "/5.";
 
+        document.getElementById("retakeButton").style.display = "block";
+    }
+}
+
+function resetQuiz() {
+    score = 0;
+    answeredQuestions = 0;
+    answered = {};
+
+    document.querySelectorAll(".quiz-question button").forEach(function(button) {
+        button.disabled = false;
+        button.classList.remove("correct", "wrong");
+    });
+
+    document.getElementById("quizResult").innerHTML =
+        "Answer the questions!";
+
+    document.getElementById("retakeButton").style.display = "none";
+}
 </script>
 
-</script>
 </body>
 </html>
 """
-
 
 @app.route("/")
 def home():
     return render_template_string(html)
 
-
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
-"""
-
-app.run(debug=True)"""
-
