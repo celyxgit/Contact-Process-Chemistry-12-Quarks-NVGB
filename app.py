@@ -1004,6 +1004,7 @@ function explain(type) {
 /* QUIZ */
 
 let score = 0;
+let answeredQuestions = 0;
 let answered = {};
 
 function checkAnswer(button, question, correct) {
@@ -1013,81 +1014,53 @@ function checkAnswer(button, question, correct) {
     }
 
     answered[question] = true;
+    answeredQuestions++;
 
-    // Correct answer
+    const questionBox = button.parentElement;
+    const buttons = questionBox.querySelectorAll("button");
+
+    buttons.forEach(function(btn) {
+        btn.disabled = true;
+    });
+
     if (correct) {
 
         button.classList.add("correct");
 
         score++;
 
-        document.getElementById("quizResult").innerHTML =
-            "Correct! Your score is " + score + "/5";
-
     }
 
-    // Wrong answer
     else {
 
         button.classList.add("wrong");
 
-        document.getElementById("quizResult").innerHTML =
-            "Wrong! Look for the answer marked in green.";
-
-        // Find all buttons in this question
-        const buttons =
-            button.parentElement.querySelectorAll("button");
-
-        // Find and highlight the correct answer
+        // Find the correct answer
         buttons.forEach(function(btn) {
 
-            if (btn.getAttribute("onclick").includes("true")) {
+            const code = btn.getAttribute("onclick");
 
+            if (code && code.includes(", true)")) {
                 btn.classList.add("correct");
-
             }
 
         });
 
     }
 
-    const buttons =
-        button.parentElement.querySelectorAll("button");
+    const result = document.getElementById("quizResult");
 
-    buttons.forEach(function(btn) {
+    if (answeredQuestions < 5) {
 
-        btn.classList.add("disabled");
+        result.innerHTML = 5
+            "Score: " + score + "/5 — " +
+            answeredQuestions + "/5 questions answered.";
 
-        btn.disabled = true;
+    } else {
 
-    });
-
-}
-
-    if (Object.keys(answered).length === 5) {
-
-        if (score === 5) {
-
-            document.getElementById("quizResult").innerHTML =
-                "Perfect! You got 5/5!";
-        
-        if (score === 4) {
-            document.getElementById("quizResult").innerHTML = 
-                "Nice! You got 4/5";
-
-        } else if (score === 3) {
-
-            document.getElementById("quizResult").innerHTML =
-                "Great job! You got 3/5.";
-
-        } else {
-
-            document.getElementById("quizResult").innerHTML =
-                "Keep studying! You got " + score + "5.";
-
-        }
-    }
-}
+        result.innerHTML = 5
+            "Quiz Complete! Your final score is " +
+            score + "/5.";
 
 </script>
 
