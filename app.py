@@ -412,19 +412,19 @@ td {
 
     <div class="process">
         <div class="process-card" onclick="showStep(1, this)">
-            <h3>🔥 Stage 1</h3>
+            <h3> Stage 1</h3>
             <h3>Producing SO₂</h3>
             <p>Burning sulfur</p>
         </div>
 
         <div class="process-card" onclick="showStep(2, this)">
-            <h3>⚗️ Stage 2</h3>
+            <h3> Stage 2</h3>
             <h3>Producing SO₃</h3>
             <p>Equilibrium reaction</p>
         </div>
 
         <div class="process-card" onclick="showStep(3, this)">
-            <h3>💧 Stage 3</h3>
+            <h3> Stage 3</h3>
             <h3>Producing H₂SO₄</h3>
             <p>Absorption and dilution</p>
         </div>
@@ -456,7 +456,7 @@ td {
 </section>
 
 <section id="equilibrium">
-    <h2>⚖️ Equilibrium Simulator</h2>
+    <h2> Equilibrium Simulator</h2>
     <p>The key equilibrium reaction is:</p>
     <div class="reaction">2SO₂(g) + O₂(g) ⇌ 2SO₃(g)</div>
     <p>Use the controls below to see how changing conditions affects equilibrium.</p>
@@ -485,7 +485,7 @@ td {
 </section>
 
 <section id="lechatelier">
-    <h2>🔄 Le Chatelier's Principle</h2>
+    <h2> Le Chatelier's Principle</h2>
     <p>
         Le Chatelier's Principle states that when a system at equilibrium
         experiences a change, the system shifts in a direction that
@@ -493,21 +493,21 @@ td {
     </p>
 
     <div class="factor">
-        <h3>🌡️ Temperature</h3>
+        <h3>🌡 Temperature</h3>
         <p>The forward reaction is exothermic.</p>
         <button onclick="explain('temperature')">What happens?</button>
         <div id="temperature" class="factor-result"></div>
     </div>
 
     <div class="factor">
-        <h3>📈 Pressure</h3>
+        <h3> Pressure</h3>
         <p>There are 3 moles of gas on the reactant side and 2 moles on the product side.</p>
         <button onclick="explain('pressure')">What happens?</button>
         <div id="pressure" class="factor-result"></div>
     </div>
 
     <div class="factor">
-        <h3>🧪 Concentration</h3>
+        <h3> Concentration</h3>
         <p>Changing the concentration of a reactant or product affects the equilibrium position.</p>
         <button onclick="explain('concentration')">What happens?</button>
         <div id="concentration" class="factor-result"></div>
@@ -522,7 +522,7 @@ td {
 </section>
 
 <section>
-    <h2>🏭 Industrial Conditions</h2>
+    <h2> Industrial Conditions</h2>
     <div class="table-wrapper">
         <table>
             <tr>
@@ -550,7 +550,7 @@ td {
 </section>
 
 <section id="quiz">
-    <h2>🧠 Test Your Knowledge</h2>
+    <h2> Test Your Knowledge</h2>
 
     <div class="quiz-question">
         <h3>1. What is the main product of the Contact Process?</h3>
@@ -588,7 +588,7 @@ td {
     </div>
 
     <div id="quizResult" class="quiz-result">Answer the questions!</div>
-    <button id="retakeButton" class="retake-button" onclick="resetQuiz()">🔄 Retake Quiz</button>
+    <button id="retakeButton" class="retake-button" onclick="resetQuiz()"> Retake Quiz</button>
 </section>
 
 <section class="references">
@@ -732,7 +732,7 @@ function checkAnswer(button, question, correct) {
             answeredQuestions + "/5 questions answered.";
     } else {
         result.innerHTML =
-            "🎉 Quiz Complete! Your final score is " +
+            " Quiz Complete! Your final score is " +
             score + "/5.";
 
         document.getElementById("retakeButton").style.display = "block";
