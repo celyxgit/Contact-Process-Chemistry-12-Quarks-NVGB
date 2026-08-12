@@ -1009,6 +1009,7 @@ let answered = {};
 
 function checkAnswer(button, question, correct) {
 
+    // Stop if this question has already been answered
     if (answered[question]) {
         return;
     }
@@ -1016,13 +1017,16 @@ function checkAnswer(button, question, correct) {
     answered[question] = true;
     answeredQuestions++;
 
+    // Get all buttons belonging to this question
     const questionBox = button.parentElement;
     const buttons = questionBox.querySelectorAll("button");
 
+    // Disable every button
     buttons.forEach(function(btn) {
         btn.disabled = true;
     });
 
+    // If the selected answer is correct
     if (correct) {
 
         button.classList.add("correct");
@@ -1031,6 +1035,7 @@ function checkAnswer(button, question, correct) {
 
     }
 
+    // If the selected answer is wrong
     else {
 
         button.classList.add("wrong");
@@ -1048,18 +1053,19 @@ function checkAnswer(button, question, correct) {
 
     }
 
+    // Update score display
     const result = document.getElementById("quizResult");
 
     if (answeredQuestions < 5) {
 
-        result.innerHTML = 5
+        result.innerHTML = 
             "Score: " + score + "/5 — " +
             answeredQuestions + "/5 questions answered.";
 
     } else {
 
-        result.innerHTML = 5
-            "Quiz Complete! Your final score is " +
+        result.innerHTML = 
+            " Quiz Complete! Your final score is " +
             score + "/5.";
 
 </script>
