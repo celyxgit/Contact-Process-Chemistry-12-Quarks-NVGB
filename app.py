@@ -901,6 +901,10 @@ Contact Process — Interactive Chemistry Website
 Chemical Equilibrium • Le Chatelier's Principle • Industrial Chemistry
 </p>
 
+</p>
+©2026 Noel Vince G. Baladhay
+</p>
+
 </footer>
 
 
