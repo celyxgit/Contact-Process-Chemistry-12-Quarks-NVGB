@@ -616,6 +616,7 @@ td {
 
 <footer>
     <p>Contact Process — Interactive Chemistry Website</p>
+    <P>Author - Noel Vince G. Baladhay - Chemistry 12 Quarks</p>
     <p>Chemical Equilibrium • Le Chatelier's Principle • Industrial Chemistry</p>
 </footer>
 
