@@ -370,6 +370,54 @@ td {
         width: 100%;
     }
 }
+.green-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.green-card {
+    padding: 25px;
+    background: #f1f8f6;
+    border-radius: 15px;
+    border-left: 5px solid #00897b;
+    transition: 0.3s;
+}
+
+.green-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.green-card h3 {
+    color: #00695c;
+    margin-bottom: 10px;
+}
+
+.green-summary {
+    margin-top: 30px;
+    padding: 25px;
+    background: #e0f2f1;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.green-summary h3 {
+    color: #00695c;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 700px) {
+    .green-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .green-card {
+        padding: 20px;
+    }
+}
+
 </style>
 </head>
 
@@ -380,6 +428,7 @@ td {
     <a href="#process">Process</a>
     <a href="#equilibrium">Equilibrium</a>
     <a href="#lechatelier">Le Chatelier</a>
+    <a href="#green-chemistry">Green Chemistry</a>
     <a href="#quiz">Quiz</a>
 </nav>
 
@@ -546,6 +595,81 @@ td {
                 <td>Improves SO₃ formation without excessive cost.</td>
             </tr>
         </table>
+    </div>
+</section>
+
+<section id="green-chemistry">
+    <h2> Green Chemistry & Sustainability</h2>
+
+    <p>
+        The Contact Process is essential for producing sulfuric acid, but
+        industrial chemical production must also consider energy use,
+        emissions, waste, and environmental protection.
+    </p>
+
+    <div class="green-grid">
+
+        <div class="green-card">
+            <h3> Reduce Waste</h3>
+            <p>
+                The process can be optimized to maximize sulfuric acid
+                production and minimize unwanted waste products.
+            </p>
+        </div>
+
+        <div class="green-card">
+            <h3> Recover Energy</h3>
+            <p>
+                The Contact Process releases heat. Recovering and reusing
+                waste heat can improve energy efficiency and reduce the
+                amount of additional energy required.
+            </p>
+        </div>
+
+        <div class="green-card">
+            <h3> Efficient Catalysts</h3>
+            <p>
+                Vanadium(V) oxide (V₂O₅) helps the reaction reach equilibrium
+                faster, allowing industrial production to operate at a
+                practical temperature.
+            </p>
+        </div>
+
+        <div class="green-card">
+            <h3> Reduce Air Pollution</h3>
+            <p>
+                Careful control and treatment of sulfur-containing emissions
+                can reduce the release of sulfur dioxide, which contributes
+                to air pollution and acid rain.
+            </p>
+        </div>
+
+        <div class="green-card">
+            <h3> Efficient Resource Use</h3>
+            <p>
+                Recycling materials and improving process efficiency can
+                reduce the consumption of raw materials and other resources.
+            </p>
+        </div>
+
+        <div class="green-card">
+            <h3>⚡ Optimize Conditions</h3>
+            <p>
+                Industrial conditions are selected to balance reaction rate,
+                product yield, energy use, and operating costs rather than
+                simply maximizing one factor.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="green-summary">
+        <h3> Why Does This Matter?</h3>
+        <p>
+            Applying Green Chemistry principles helps make sulfuric acid
+            production more efficient while reducing waste, energy
+            consumption, and environmental impact.
+        </p>
     </div>
 </section>
 
