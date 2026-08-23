@@ -2770,7 +2770,7 @@ footer strong {
 
             <h3>
 
-                Optimize Conditions
+               Optimize Conditions
 
             </h3>
 
