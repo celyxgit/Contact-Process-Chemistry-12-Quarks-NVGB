@@ -1,4 +1,4 @@
-from flask import (Flask, render_template_string)
+from flask import Flask, render_template_string
 
 app = Flask(__name__)
 
@@ -550,7 +550,7 @@ td {
 </section>
 
 <section id="quiz">
-    <h2> Test Your Knowledge</h2>
+    <h2>Test Your Knowledge</h2>
 
     <div class="quiz-question">
         <h3>1. What is the main product of the Contact Process?</h3>
@@ -616,7 +616,7 @@ td {
 
 <footer>
     <p>Contact Process — Interactive Chemistry Website</p>
-    <p>Author — Noel Vince G. Baladhay — Grade 12 - Quarks</p>
+    <p>Author: Noel Vince G. Baladhay - Grade 12 - Quarks</p>
     <p>Chemical Equilibrium • Le Chatelier's Principle • Industrial Chemistry</p>
 </footer>
 
