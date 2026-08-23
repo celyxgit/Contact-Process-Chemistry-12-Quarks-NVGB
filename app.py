@@ -3409,18 +3409,6 @@ footer strong {
 
     </ul>
 
-
-    <div class="reference-note">
-
-        <strong>Image note:</strong>
-
-        The hero background uses an externally hosted industrial
-        sulfuric-acid-plant image. Check the image's individual
-        Wikimedia Commons license and attribution requirements before
-        submitting the website.
-
-    </div>
-
 </section>
 
 
