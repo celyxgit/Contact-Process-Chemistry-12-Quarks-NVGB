@@ -1,4 +1,4 @@
-from flask import Flask, render_template_string
+from flask import (Flask, render_template_string)
 
 app = Flask(__name__)
 
@@ -616,7 +616,7 @@ td {
 
 <footer>
     <p>Contact Process — Interactive Chemistry Website</p>
-    <P>Author — Noel Vince G. Baladhay — Chemistry 12 Quarks</p>
+    <p>Author — Noel Vince G. Baladhay — Grade 12 - Quarks</p>
     <p>Chemical Equilibrium • Le Chatelier's Principle • Industrial Chemistry</p>
 </footer>
 
@@ -649,13 +649,13 @@ function shift(direction) {
         if (percentage > 90) percentage = 90;
 
         document.getElementById("simresult").innerHTML =
-            "⬅️ The equilibrium shifts RIGHT, producing more SO₃.";
+            "⬅ The equilibrium shifts RIGHT, producing more SO₃.";
     } else {
         percentage -= 10;
         if (percentage < 10) percentage = 10;
 
         document.getElementById("simresult").innerHTML =
-            "➡️ The equilibrium shifts LEFT, producing more reactants.";
+            "➡ The equilibrium shifts LEFT, producing more reactants.";
     }
 
     document.getElementById("so3bar").style.width = percentage + "%";
